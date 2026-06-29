@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Carta dei Vini – The Restaurant</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --gold:#d4af37;
+  --cream:#f5efe6;
+  --bg:#120806;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Montserrat', sans-serif;
+  color:var(--cream);
+  background:#0e0705;
+  position:relative;
+  min-height:100vh;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(10,6,5,.90), rgba(10,6,5,.92)),
+    url("/static/sfondo.jpg");
+  background-size:cover;
+  background-position:center;
+  z-index:-2;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: radial-gradient(circle at top, rgba(212,175,55,.08), transparent 45%);
+  z-index:-1;
+}
+
+/* TOP BAR */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(10,6,5,.72);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(212,175,55,.12);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 30px;
+}
+
+.back-btn{
+  color:var(--gold);
+  text-decoration:none;
+  font-size:14px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.topbar-center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+}
+
+.topbar-ornament{
+  color:#7b1113;
+  letter-spacing:8px;
+  font-size:11px;
+  font-weight:700;
+  opacity:1;
+}
+
+.logo{
+  font-family:'Cormorant Garamond', serif;
+  font-size:34px;
+  color:white;
+  font-weight:300;
+  line-height:1;
+}
+
+.topbar-sub{
+  font-family:'Playfair Display', serif;
+  font-size:10px;
+  color:#7b1113;
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-weight:700;
+}
+
+.spacer{ width:80px; }
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:80px 20px 40px;
+}
+
+.hero h1{
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(54px, 7vw, 88px);
+  font-weight:300;
+  color:white;
+}
+
+.hero-ornament{
+  color:#7b1113;
+  letter-spacing:12px;
+  font-size:16px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.subtitle{
+  margin-top:10px;
+  color:var(--gold);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:13px;
+  font-family:'Playfair Display', serif;
+  font-weight:700;
+}
+
+.sommelier-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:24px;
+  text-decoration:none;
+  background:#7b1113;
+  color:#ffffff;
+  padding:16px 34px;
+  border-radius:14px;
+  font-family:'Montserrat', sans-serif;
+  font-weight:600;
+  font-size:13px;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  transition:all .35s ease;
+  box-shadow:0 12px 35px rgba(123,17,19,.35);
+}
+
+.sommelier-btn:hover{
+  transform:translateY(-4px) scale(1.03);
+  background:#9d1a1d;
+  box-shadow:0 18px 45px rgba(123,17,19,.45);
+}
+
+.sommelier-btn:active{
+  transform:scale(.96);
+}
+
+/* MAIN TABS */
+.tabs{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding:10px 25px 30px;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{ display:none; }
+
+.tab-btn{
+  border:1px solid rgba(212,175,55,.20);
+  background:rgba(255,255,255,.04);
+  color:#ddd;
+  border-radius:999px;
+  padding:12px 22px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.25s;
+  backdrop-filter:blur(10px);
+  font-family:'Montserrat', sans-serif;
+  font-size:14px;
+}
+
+.tab-btn:hover,
+.tab-btn.active{
+  background:var(--gold);
+  color:#140c09;
+}
+
+/* SUBTABS */
+.subtabs-bar{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:0 25px 24px;
+  scrollbar-width:none;
+}
+.subtabs-bar::-webkit-scrollbar{ display:none; }
+
+.subtab-btn{
+  border:1px solid rgba(255,255,255,.12);
+  background:transparent;
+  color:rgba(255,255,255,.55);
+  border-radius:999px;
+  padding:8px 18px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.2s;
+  font-family:'Montserrat', sans-serif;
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+.subtab-btn:hover{
+  border-color:rgba(212,175,55,.40);
+  color:rgba(255,255,255,.85);
+}
+
+.subtab-btn.active{
+  border-color:var(--gold);
+  color:var(--gold);
+  background:rgba(212,175,55,.08);
+}
+
+/* CONTAINER */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:0 22px 80px;
+}
+
+/* SECTIONS */
+.wine-section{ display:none; }
+.wine-section.visible{ display:block; }
+
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin:10px 0 28px;
+}
+
+.section-title h2{
+  font-family:'Cormorant Garamond', serif;
+  font-size:44px;
+  font-weight:300;
+}
+
+/* PRODUCER GROUP */
+.producer-group{ display:none; }
+.producer-group.visible{ display:block; }
+
+.producer-heading{
+  font-family:'Cormorant Garamond', serif;
+  font-size:26px;
+  font-weight:400;
+  color:rgba(255,255,255,.45);
+  letter-spacing:1px;
+  margin:32px 0 16px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(212,175,55,.10);
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+  gap:22px;
+}
+
+.card{
+  background:rgba(18,10,8,.55);
+  border:1px solid rgba(212,175,55,.14);
+  border-radius:24px;
+  padding:26px;
+  backdrop-filter:blur(12px);
+  transition:.25s ease;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(212,175,55,.35);
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+.name-price{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.wine-name{
+  font-family:'Cormorant Garamond', serif;
+  font-size:30px;
+  color:white;
+  line-height:1.1;
+}
+
+.price{
+  color:var(--gold);
+  font-size:28px;
+  white-space:nowrap;
+  font-family:'Cormorant Garamond', serif;
+}
+
+.meta{
+  margin-top:12px;
+  color:rgba(255,255,255,.55);
+  font-size:13px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.desc{
+  margin-top:16px;
+  color:rgba(255,255,255,.80);
+  line-height:1.8;
+  font-size:15px;
+}
+
+footer{
+  text-align:center;
+  padding:40px;
+  color:rgba(255,255,255,.35);
+  border-top:1px solid rgba(212,175,55,.08);
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+@media(max-width:768px){
+  .topbar{ padding:14px 18px; }
+  .logo{ font-size:26px; }
+  .hero{ padding:50px 16px 30px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/" class="back-btn">← Home</a>
+  <div class="topbar-center">
+    <div class="topbar-ornament">✦ ✦ ✦ ✦</div>
+    <div class="logo">The Restaurant</div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<section class="hero">
+  <div class="hero-ornament"></div>
+  <h1>Carta dei Vini</h1>
+  <a href="#" class="sommelier-btn">Consulta il Sommelier per Abbinamenti</a>
+</section>
+
+<!-- MAIN TABS -->
+<div class="tabs" id="main-tabs">
+  <button class="tab-btn active" data-section="bollicine">Bollicine</button>
+  <button class="tab-btn" data-section="champagne">Champagne</button>
+  <button class="tab-btn" data-section="cremant">Crémant</button>
+  <button class="tab-btn" data-section="bianchi">Bianchi</button>
+  <button class="tab-btn" data-section="rosati">Rosati</button>
+  <button class="tab-btn" data-section="orange">Orange Wine</button>
+  <button class="tab-btn" data-section="rossi">Rossi</button>
+  <button class="tab-btn" data-section="dolci">Dolci</button>
+</div>
+
+<!-- SUBTABS BOLLICINE -->
+<div class="subtabs-bar" id="subtabs-bollicine">
+  <button class="subtab-btn active" data-group="all" data-section="bollicine">Tutti</button>
+  <button class="subtab-btn" data-group="bosio" data-section="bollicine">Bosio</button>
+  <button class="subtab-btn" data-group="cantine-coppola" data-section="bollicine">Cantine Coppola</button>
+  <button class="subtab-btn" data-group="d-arapri" data-section="bollicine">D'Arapri</button>
+  <button class="subtab-btn" data-group="enrico-gatti" data-section="bollicine">Enrico Gatti</button>
+  <button class="subtab-btn" data-group="ferrari" data-section="bollicine">Ferrari</button>
+  <button class="subtab-btn" data-group="firriato" data-section="bollicine">Firriato</button>
+  <button class="subtab-btn" data-group="giovanni-aiello" data-section="bollicine">Giovanni Aiello</button>
+  <button class="subtab-btn" data-group="berlucchi" data-section="bollicine">Guido Berlucchi</button>
+  <button class="subtab-btn" data-group="il-pendio" data-section="bollicine">Il Pendio</button>
+  <button class="subtab-btn" data-group="kettmeir" data-section="bollicine">Kettmeir</button>
+  <button class="subtab-btn" data-group="la-sibilla" data-section="bollicine">La Sibilla</button>
+  <button class="subtab-btn" data-group="leonardo-pallotta" data-section="bollicine">Leonardo Pallotta</button>
+  <button class="subtab-btn" data-group="masseria-nel-sole" data-section="bollicine">Masseria nel Sole</button>
+  <button class="subtab-btn" data-group="mavu" data-section="bollicine">Mavù</button>
+  <button class="subtab-btn" data-group="microbio-bollicine" data-section="bollicine">Microbio</button>
+  <button class="subtab-btn" data-group="nicola-gatta" data-section="bollicine">Nicola Gatta</button>
+  <button class="subtab-btn" data-group="pierfabio-mastronardi-bollicine" data-section="bollicine">Pierfabio Mastronardi</button>
+  <button class="subtab-btn" data-group="quantum-winery" data-section="bollicine">Quantum Winery</button>
+  <button class="subtab-btn" data-group="rosa-del-golfo" data-section="bollicine">Rosa del Golfo</button>
+  <button class="subtab-btn" data-group="villa-rinaldi" data-section="bollicine">Villa Rinaldi</button>
+</div>
+
+<!-- SUBTABS CHAMPAGNE -->
+<div class="subtabs-bar" id="subtabs-champagne" style="display:none">
+  <button class="subtab-btn active" data-group="all" data-section="champagne">Tutti</button>
+  <button class="subtab-btn" data-group="benoit-lahaye" data-section="champagne">Benoît Lahaye</button>
+  <button class="subtab-btn" data-group="bruno-paillard" data-section="champagne">Bruno Paillard</button>
+  <button class="subtab-btn" data-group="denis-salomon" data-section="champagne">Denis Salomon</button>
+  <button class="subtab-btn" data-group="diebolt-vallois" data-section="champagne">Diebolt-Vallois</button>
+  <button class="subtab-btn" data-group="dom-perignon" data-section="champagne">Dom Pérignon</button>
+  <button class="subtab-btn" data-group="fleury" data-section="champagne">Fleury</button>
+  <button class="subtab-btn" data-group="gamet" data-section="champagne">Gamet</button>
+  <button class="subtab-btn" data-group="jacquesson" data-section="champagne">Jacquesson</button>
+  <button class="subtab-btn" data-group="jean-baptiste-geoffroy" data-section="champagne">J.B. Geoffroy</button>
+  <button class="subtab-btn" data-group="jules-brochet" data-section="champagne">Jules Brochet</button>
+  <button class="subtab-btn" data-group="krug" data-section="champagne">Krug</button>
+  <button class="subtab-btn" data-group="larmandier-bernier" data-section="champagne">Larmandier Bernier</button>
+  <button class="subtab-btn" data-group="louis-roederer" data-section="champagne">Louis Roederer</button>
+  <button class="subtab-btn" data-group="maison-drappier" data-section="champagne">Maison Drappier</button>
+  <button class="subtab-btn" data-group="mandois" data-section="champagne">Mandois</button>
+  <button class="subtab-btn" data-group="marguet" data-section="champagne">Marguet</button>
+  <button class="subtab-btn" data-group="philippe-gilbert" data-section="champagne">Ph. Gilbert</button>
+  <button class="subtab-btn" data-group="pierre-paillard" data-section="champagne">Pierre Paillard</button>
+  <button class="subtab-btn" data-group="pol-roger" data-section="champagne">Pol Roger</button>
+  <button class="subtab-btn" data-group="taittinger" data-section="champagne">Taittinger</button>
+  <button class="subtab-btn" data-group="veuve-clicquot" data-section="champagne">Veuve Clicquot</button>
+  <button class="subtab-btn" data-group="virginie-t" data-section="champagne">Virginie T.</button>
+</div>
+
+<!-- SUBTABS CREMANT -->
+<div class="subtabs-bar" id="subtabs-cremant" style="display:none">
+  <button class="subtab-btn active" data-group="all" data-section="cremant">Tutti</button>
+  <button class="subtab-btn" data-group="domaine-hamelin" data-section="cremant">Domaine Hamelin</button>
+</div>
+
+<!-- SUBTABS BIANCHI -->
+<div class="subtabs-bar" id="subtabs-bianchi" style="display:none">
+  <button class="subtab-btn active" data-group="all" data-section="bianchi">Tutti</button>
+  <button class="subtab-btn" data-group="agricola-fiorano" data-section="bianchi">Agricola Fiorano</button>
+  <button class="subtab-btn" data-group="anselmi" data-section="bianchi">Anselmi</button>
+  <button class="subtab-btn" data-group="antinori" data-section="bianchi">Antinori</button>
+  <button class="subtab-btn" data-group="baracco-de-baracho" data-section="bianchi">Baracco de Baracho</button>
+  <button class="subtab-btn" data-group="bernard-fouquet" data-section="bianchi">Bernard Fouquet</button>
+  <button class="subtab-btn" data-group="bossanova" data-section="bianchi">Bossanova</button>
+  <button class="subtab-btn" data-group="campanelli" data-section="bianchi">Campanelli</button>
+  <button class="subtab-btn" data-group="cantina-lunae-bosoni" data-section="bianchi">Cantina Lunae Bosoni</button>
+  <button class="subtab-btn" data-group="cavit" data-section="bianchi">Cavit</button>
+  <button class="subtab-btn" data-group="chateau-bas" data-section="bianchi">Château Bas</button>
+  <button class="subtab-btn" data-group="chateau-la-nerthe" data-section="bianchi">Château La Nerthe</button>
+  <button class="subtab-btn" data-group="clos-du-moulin" data-section="bianchi">Clos du Moulin</button>
+  <button class="subtab-btn" data-group="di-prisco" data-section="bianchi">Di Prisco</button>
+  <button class="subtab-btn" data-group="domaine-georges-vernay" data-section="bianchi">Domaine G. Vernay</button>
+  <button class="subtab-btn" data-group="domaine-pattes-loup" data-section="bianchi">Domaine Pattes Loup</button>
+  <button class="subtab-btn" data-group="domaine-seguinot-bordet" data-section="bianchi">Domaine Seguinot-Bordet</button>
+  <button class="subtab-btn" data-group="dr-loosen" data-section="bianchi">Dr. Loosen</button>
+  <button class="subtab-btn" data-group="emidio-pepe" data-section="bianchi">Emidio Pepe</button>
+  <button class="subtab-btn" data-group="famiglia-cotarella" data-section="bianchi">Famiglia Cotarella</button>
+  <button class="subtab-btn" data-group="franz-haas" data-section="bianchi">Franz Haas</button>
+  <button class="subtab-btn" data-group="gaja" data-section="bianchi">Gaja</button>
+  <button class="subtab-btn" data-group="giovanni-aiello-bianco" data-section="bianchi">Giovanni Aiello</button>
+  <button class="subtab-btn" data-group="guido-marsella" data-section="bianchi">Guido Marsella</button>
+  <button class="subtab-btn" data-group="kante" data-section="bianchi">Kante</button>
+  <button class="subtab-btn" data-group="la-sibilla-bianco" data-section="bianchi">La Sibilla</button>
+  <button class="subtab-btn" data-group="marisa-cuomo" data-section="bianchi">Marisa Cuomo</button>
+  <button class="subtab-btn" data-group="masciarelli" data-section="bianchi">Masciarelli</button>
+  <button class="subtab-btn" data-group="microbio-bianco" data-section="bianchi">Microbio</button>
+  <button class="subtab-btn" data-group="morasinsi-bianco" data-section="bianchi">Morasinsi</button>
+  <button class="subtab-btn" data-group="poggio-al-tesoro" data-section="bianchi">Poggio al Tesoro</button>
+  <button class="subtab-btn" data-group="quintodecimo-bianco" data-section="bianchi">Quintodecimo</button>
+  <button class="subtab-btn" data-group="strasserhof" data-section="bianchi">Strasserhof</button>
+  <button class="subtab-btn" data-group="tenute-dettori" data-section="bianchi">Tenute Dettori</button>
+  <button class="subtab-btn" data-group="tenuta-di-fessina" data-section="bianchi">Tenuta di Fessina</button>
+  <button class="subtab-btn" data-group="tenuta-san-leonardo" data-section="bianchi">Tenuta San Leonardo</button>
+  <button class="subtab-btn" data-group="ventritrefilari" data-section="bianchi">Ventritrefilari</button>
+  <button class="subtab-btn" data-group="villa-bucci" data-section="bianchi">Villa Bucci</button>
+  <button class="subtab-btn" data-group="villa-schinosa-bianco" data-section="bianchi">Villa Schinosa</button>
+  <button class="subtab-btn" data-group="zidarich" data-section="bianchi">Zidarich</button>
+</div>
+
+<!-- SUBTABS ROSATI -->
+<div class="subtabs-bar" id="subtabs-rosati" style="display:none">
+  <button class="subtab-btn active" data-group="all" data-section="rosati">Tutti</button>
+  <button class="subtab-btn" data-group="cristiano-guttarolo" data-section="rosati">Cristiano Guttarolo</button>
+  <button class="subtab-btn" data-group="giovanni-aiello-rosato" data-section="rosati">Giovanni Aiello</button>
+  <button class="subtab-btn" data-group="leone-de-castris" data-section="rosati">Leone de Castris</button>
+  <button class="subtab-btn" data-group="morasinsi-rosato" data-section="rosati">Morasinsi</button>
+  <button class="subtab-btn" data-group="pierfabio-mastronardi-rosato" data-section="rosati">Pierfabio Mastronardi</button>
+  <button class="subtab-btn" data-group="simone-santoro-rosato" data-section="rosati">Simone Santoro</button>
+</div>
+
+<!-- SUBTABS ORANGE -->
+<div class="subtabs-bar" id="subtabs-orange" style="display:none">
+  <button class="subtab-btn active" data-group="all" data-section="orange">Tutti</button>
+  <button class="subtab-btn" data-group="ca-rugate" data-section="orange">Cà Rugate</button>
+  <button class="subtab-btn" data-group="microbio-orange" data-section="orange">Microbio</button>
+  <button class="subtab-btn" data-group="pierfabio-mastronardi-orange" data-section="orange">Pierfabio Mastronardi</button>
+  <button class="subtab-btn" data-group="simone-santoro-orange" data-section="orange">Simone Santoro</button>
+</div>
+
+<!-- SUBTABS ROSSI -->
+<div class="subtabs-bar" id="subtabs-rossi" style="display:none">
+  <button class="subtab-btn active" data-group="all" data-section="rossi">Tutti</button>
+  <button class="subtab-btn" data-group="agricola-querciabella" data-section="rossi">Agricola Querciabella</button>
+  <button class="subtab-btn" data-group="agricole-vallone" data-section="rossi">Agricole Vallone</button>
+  <button class="subtab-btn" data-group="antinori-rosso" data-section="rossi">Antinori</button>
+  <button class="subtab-btn" data-group="brigaldara" data-section="rossi">Brigaldara</button>
+  <button class="subtab-btn" data-group="casanova-di-neri" data-section="rossi">Casanova di Neri</button>
+  <button class="subtab-btn" data-group="ceretto" data-section="rossi">Ceretto</button>
+  <button class="subtab-btn" data-group="chateau-la-mission" data-section="rossi">Château La Mission</button>
+  <button class="subtab-btn" data-group="chateau-malescot" data-section="rossi">Château Malescot</button>
+  <button class="subtab-btn" data-group="chateau-duhart-milon" data-section="rossi">Château Duhart-Milon</button>
+  <button class="subtab-btn" data-group="gianfranco-fino" data-section="rossi">Gianfranco Fino</button>
+  <button class="subtab-btn" data-group="grattammacco" data-section="rossi">Grattammacco</button>
+  <button class="subtab-btn" data-group="la-stoppa" data-section="rossi">La Stoppa</button>
+  <button class="subtab-btn" data-group="lino-maga" data-section="rossi">Lino Maga</button>
+  <button class="subtab-btn" data-group="luigi-tecce" data-section="rossi">Luigi Tecce</button>
+  <button class="subtab-btn" data-group="masso-antico" data-section="rossi">Masso Antico</button>
+  <button class="subtab-btn" data-group="morasinsi-rosso" data-section="rossi">Morasinsi</button>
+  <button class="subtab-btn" data-group="morella" data-section="rossi">Morella</button>
+  <button class="subtab-btn" data-group="oasi-degli-angeli" data-section="rossi">Oasi degli Angeli</button>
+  <button class="subtab-btn" data-group="occhipinti" data-section="rossi">Occhipinti</button>
+  <button class="subtab-btn" data-group="poderi-colla" data-section="rossi">Poderi Colla</button>
+  <button class="subtab-btn" data-group="quintodecimo-rosso" data-section="rossi">Quintodecimo</button>
+  <button class="subtab-btn" data-group="schola-sarmenti" data-section="rossi">Schola Sarmenti</button>
+  <button class="subtab-btn" data-group="travaglini" data-section="rossi">Travaglini</button>
+  <button class="subtab-btn" data-group="villa-diamante" data-section="rossi">Villa Diamante</button>
+</div>
+
+<!-- SUBTABS DOLCI -->
+<div class="subtabs-bar" id="subtabs-dolci" style="display:none">
+  <button class="subtab-btn active" data-group="all" data-section="dolci">Tutti</button>
+  <button class="subtab-btn" data-group="agricola-polvanera" data-section="dolci">Agricola Polvanera</button>
+  <button class="subtab-btn" data-group="anselmi-dolce" data-section="dolci">Anselmi</button>
+  <button class="subtab-btn" data-group="chateau-climens" data-section="dolci">Château Climens</button>
+  <button class="subtab-btn" data-group="chateau-d-yquem" data-section="dolci">Château d'Yquem</button>
+  <button class="subtab-btn" data-group="chateau-guiraud" data-section="dolci">Château Guiraud</button>
+  <button class="subtab-btn" data-group="fattoria-monticino-rosso" data-section="dolci">Fattoria Monticino Rosso</button>
+  <button class="subtab-btn" data-group="gianni-doglia" data-section="dolci">Gianni Doglia</button>
+  <button class="subtab-btn" data-group="giovanni-dri" data-section="dolci">Giovanni Dri</button>
+  <button class="subtab-btn" data-group="moscato-di-trani-di-filippo" data-section="dolci">Moscato di Trani di Filippo</button>
+  <button class="subtab-btn" data-group="muri-gries" data-section="dolci">Muri-Gries</button>
+  <button class="subtab-btn" data-group="nicosia" data-section="dolci">Nicosia</button>
+  <button class="subtab-btn" data-group="villa-schinosa-dolce" data-section="dolci">Villa Schinosa</button>
+</div>
+
+<div class="container">
+
+  <!-- ===== BOLLICINE ===== -->
+  <section id="bollicine" class="wine-section visible">
+
+    <div class="producer-group visible" data-group="bosio">
+      <div class="producer-heading">Bosio</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Nature Millesimato 2021</div><div class="price">€ 65,00</div></div>
+          <div class="meta">Franciacorta DOCG · 2021</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Rosé 2021</div><div class="price">€ 80,00</div></div>
+          <div class="meta">Franciacorta DOCG · 2021</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="cantine-coppola">
+      <div class="producer-heading">Cantine Coppola</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Dosaggio Zero '72' 2017</div><div class="price">€ 155,00</div></div>
+          <div class="meta">Salento · 2017</div>
+          <div class="desc">Negroamaro · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="d-arapri">
+      <div class="producer-heading">D'Arapri</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Riserva Nobile 2019</div><div class="price">€ 60,00</div></div>
+          <div class="meta">San Severo · 2019</div>
+          <div class="desc">Bombino Bianco · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="enrico-gatti">
+      <div class="producer-heading">Enrico Gatti</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Brut Nature Blanc de Noirs 2021</div><div class="price">€ 95,00</div></div>
+          <div class="meta">Franciacorta DOCG · 2021</div>
+          <div class="desc">Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="ferrari">
+      <div class="producer-heading">Ferrari</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Giulio Ferrari Riserva del Fondatore 2005</div><div class="price">€ 460,00</div></div>
+          <div class="meta">Trento DOC – Extra Brut · 2005</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="firriato">
+      <div class="producer-heading">Firriato</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Gaudensius – Blanc de Blancs S.A.</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Etna DOC · S.A.</div>
+          <div class="desc">Carricante · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="giovanni-aiello">
+      <div class="producer-heading">Giovanni Aiello</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Chakra Blu 2024</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Valle d'Itria IGT · 2024</div>
+          <div class="desc">Verdeca · 750 ml · 11.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="berlucchi">
+      <div class="producer-heading">Guido Berlucchi</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">61 Nature 2017</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Franciacorta DOCG · 2017</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">61 Nature Rosé 2017</div><div class="price">€ 95,00</div></div>
+          <div class="meta">Franciacorta DOCG · 2017</div>
+          <div class="desc">Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Palazzo Lana Extreme Riserva 2013</div><div class="price">€ 120,00</div></div>
+          <div class="meta">Franciacorta DOCG · 2013</div>
+          <div class="desc">Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="il-pendio">
+      <div class="producer-heading">Il Pendio</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Il Contestatore S.A. Pas Dosé</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Curtefranca DOC – VSQ Metodo Classico · S.A.</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">La Selossata 2006 Brut Nature</div><div class="price">€ 350,00</div></div>
+          <div class="meta">Curtefranca DOC – VSQ Metodo Classico · 2006</div>
+          <div class="desc">Chardonnay · 750 ml · 13% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Trait d'Union 2014 Pas Dosé</div><div class="price">€ 95,00</div></div>
+          <div class="meta">Curtefranca DOC – VSQ Metodo Classico · 2014</div>
+          <div class="desc">Chardonnay, Pinot Bianco, Pinot Noir · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="kettmeir">
+      <div class="producer-heading">Kettmeir</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Athesis Metodo Classico Brut Rosé 2021</div><div class="price">€ 75,00</div></div>
+          <div class="meta">Alto Adige DOC · 2021</div>
+          <div class="desc">Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Athesis Pinot Bianco 2021</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Alto Adige DOC · 2021</div>
+          <div class="desc">Chardonnay, Pinot Bianco, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Vigna Maso Reiner 2017</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Alto Adige DOC · 2017</div>
+          <div class="desc">Pinot Noir · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="la-sibilla">
+      <div class="producer-heading">La Sibilla</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Paloma S.A.</div><div class="price">€ 50,00</div></div>
+          <div class="meta">Campi Flegrei · S.A.</div>
+          <div class="desc">Piedirosso (Pèr é Palumm) · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="leonardo-pallotta">
+      <div class="producer-heading">Leonardo Pallotta</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Magia Rosé 2022 Brut</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Rosé Daunia IGP · 2022</div>
+          <div class="desc">Nero di Troia · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="masseria-nel-sole">
+      <div class="producer-heading">Masseria nel Sole</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Pas Dosé Millesimato 2012</div><div class="price">€ 105,00</div></div>
+          <div class="meta">Lucera, Daunia – VSQ Metodo Classico · 2012</div>
+          <div class="desc">Falanghina, Bombino · 750 ml · 12% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Pas Dosé Millesimato 2018</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Lucera, Daunia – VSQ Metodo Classico · 2018</div>
+          <div class="desc">Falanghina, Bombino · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="mavu">
+      <div class="producer-heading">Mavù</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Mavù Pas Dosè Maresco 2023</div><div class="price">€ 55,00</div></div>
+          <div class="meta">Puglia IGP · 2023</div>
+          <div class="desc">Maresco · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="microbio-bollicine">
+      <div class="producer-heading">Microbio</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Circustancial 2019</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Castiglia e León · 2019</div>
+          <div class="desc">Verdejo · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="nicola-gatta">
+      <div class="producer-heading">Nicola Gatta</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Arcano Riserva 180 Lune S.A. Nature</div><div class="price">€ 310,00</div></div>
+          <div class="meta">Lombardia · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="pierfabio-mastronardi-bollicine">
+      <div class="producer-heading">Pierfabio Mastronardi Vignaiolo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">VDB23 S.A.</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Puglia IGT · S.A.</div>
+          <div class="desc">Verdeca · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="quantum-winery">
+      <div class="producer-heading">Quantum Winery</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Schrödingers Katze Vol.5</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Weinviertel · S.A.</div>
+          <div class="desc">Gemischter Satz Weiss · 750 ml · 9% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Spitting on Wittgenstein 2019</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Weinviertel · 2019</div>
+          <div class="desc">Riesling · 750 ml · 10.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="rosa-del-golfo">
+      <div class="producer-heading">Rosa del Golfo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Bolina Brut</div><div class="price">€ 55,00</div></div>
+          <div class="meta">Rosato del Salento IGT · S.A.</div>
+          <div class="desc">Chardonnay, Verdeca · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Brut Rosé S.A.</div><div class="price">€ 55,00</div></div>
+          <div class="meta">Rosato del Salento IGT · S.A.</div>
+          <div class="desc">Chardonnay, Negroamaro · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="villa-rinaldi">
+      <div class="producer-heading">Villa Rinaldi</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Imperiale 2007 Brut</div><div class="price">€ 50,00</div></div>
+          <div class="meta">Veneto – VSQ Metodo Classico · 2007</div>
+          <div class="desc">Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Rinaldi Suprême R.D. 2003 Extra Brut</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Veneto – VSQ Metodo Classico · 2003</div>
+          <div class="desc">Pinot Noir · 750 ml · 13% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Rosé di Barricaia 2004</div><div class="price">€ 80,00</div></div>
+          <div class="meta">Veneto – VSQ Metodo Classico · 2004</div>
+          <div class="desc">Pinot Noir · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== CHAMPAGNE ===== -->
+  <section id="champagne" class="wine-section">
+
+    <div class="producer-group visible" data-group="benoit-lahaye">
+      <div class="producer-heading">Benoît Lahaye</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Violaine 2017</div><div class="price">€ 255,00</div></div>
+          <div class="meta">Montagne de Reims – Brut Nature · 2017</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="bruno-paillard">
+      <div class="producer-heading">Bruno Paillard</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Dosage Zéro S.A.</div><div class="price">€ 180,00</div></div>
+          <div class="meta">Montagne de Reims – Pas Dosé · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Meunier · 750 ml · 12% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Extra Brut Rosé Première Cuvée S.A.</div><div class="price">€ 200,00</div></div>
+          <div class="meta">Montagne de Reims · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="denis-salomon">
+      <div class="producer-heading">Denis Salomon</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Le Clos Barret 7 Cépages 2017</div><div class="price">€ 420,00</div></div>
+          <div class="meta">Vallée de la Marne – Brut Nature · 2017</div>
+          <div class="desc">Chardonnay, Pinot Bianco, Pinot Noir, Pinot Grigio, Meunier, Petit Meslier, Arbane · 750 ml · 12% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Marot L'Echelle 2016</div><div class="price">€ 140,00</div></div>
+          <div class="meta">Vallée de la Marne · 2016</div>
+          <div class="desc">Pinot Noir · 750 ml · 12% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Histoires de Famille Récolte 2023 E. Brut</div><div class="price">€ 105,00</div></div>
+          <div class="meta">Vallée de la Marne · 2023</div>
+          <div class="desc">Pinot Meunier · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="diebolt-vallois">
+      <div class="producer-heading">Diebolt-Vallois</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Blanc de Blancs S.A.</div><div class="price">€ 125,00</div></div>
+          <div class="meta">Côte des Blancs – Brut · S.A.</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="dom-perignon">
+      <div class="producer-heading">Dom Pérignon</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Dom Pérignon 2008</div><div class="price">€ 380,00</div></div>
+          <div class="meta">Vallée de la Marne · 2008</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Dom Pérignon 2015</div><div class="price">€ 410,00</div></div>
+          <div class="meta">Vallée de la Marne · 2015</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Legacy Edition Vintage 2008</div><div class="price">€ 650,00</div></div>
+          <div class="meta">Vallée de la Marne – Brut · 2008</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Rosé Vintage 2004</div><div class="price">€ 770,00</div></div>
+          <div class="meta">Vallée de la Marne – Brut · 2004</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="fleury">
+      <div class="producer-heading">Fleury</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Variation 2015</div><div class="price">€ 300,00</div></div>
+          <div class="meta">Côte des Bar – Brut Nature · 2015</div>
+          <div class="desc">Pinot Grigio · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="gamet">
+      <div class="producer-heading">Gamet</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Caractères S.A.</div><div class="price">€ 180,00</div></div>
+          <div class="meta">Vallée de la Marne – Extra Brut · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="jacquesson">
+      <div class="producer-heading">Jacquesson</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Avize Champ Caïn Dégorgement Tardif 2002</div><div class="price">€ 650,00</div></div>
+          <div class="meta">Vallée de la Marne – Extra Brut · 2002</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Cuvée Nº746 Grand Vin S.A.</div><div class="price">€ 200,00</div></div>
+          <div class="meta">Vallée de la Marne – Extra Brut · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="jean-baptiste-geoffroy">
+      <div class="producer-heading">Jean Baptiste Geoffroy</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Blanc de Rosé S.A.</div><div class="price">€ 250,00</div></div>
+          <div class="meta">Vallée de la Marne · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Pureté Brut Nature S.A.</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Vallée de la Marne · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Pinot Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Terre-Cumières Premier Cru 2015</div><div class="price">€ 300,00</div></div>
+          <div class="meta">Vallée de la Marne · 2015</div>
+          <div class="desc">Chardonnay, Pinot Noir, Pinot Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="jules-brochet">
+      <div class="producer-heading">Jules Brochet</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Albane 2017</div><div class="price">€ 250,00</div></div>
+          <div class="meta">Montagne de Reims – Brut Nature · 2017</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="krug">
+      <div class="producer-heading">Krug</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Grande Cuvée 173ème Édition S.A.</div><div class="price">€ 420,00</div></div>
+          <div class="meta">Montagne de Reims – Brut · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="larmandier-bernier">
+      <div class="producer-heading">Larmandier Bernier</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Terre de Vertus 2017 Premier Cru</div><div class="price">€ 180,00</div></div>
+          <div class="meta">Les Barilles – Brut Nature · 2017</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="louis-roederer">
+      <div class="producer-heading">Louis Roederer</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Collection 245 S.A.</div><div class="price">€ 150,00</div></div>
+          <div class="meta">Côte des Bar · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Pinot Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Cristal 2016</div><div class="price">€ 500,00</div></div>
+          <div class="meta">Côte des Bar · 2016</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="maison-drappier">
+      <div class="producer-heading">Maison Drappier</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Brut Nature Rosé S.A.</div><div class="price">€ 105,00</div></div>
+          <div class="meta">Côte des Bar · S.A.</div>
+          <div class="desc">Pinot Noir · 750 ml · 12% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Carte d'Or Brut S.A.</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Côte des Bar · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Meunier · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="mandois">
+      <div class="producer-heading">Mandois</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Brut Origine S.A.</div><div class="price">€ 110,00</div></div>
+          <div class="meta">Vallée de la Marne · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Meunier · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="marguet">
+      <div class="producer-heading">Marguet</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Sapience 1er Cru 2007</div><div class="price">€ 500,00</div></div>
+          <div class="meta">Montagne de Reims – Extra Brut · 2007</div>
+          <div class="desc">Chardonnay, Pinot Noir, Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Shaman 15 Rosé Grand Cru S.A.</div><div class="price">€ 165,00</div></div>
+          <div class="meta">Montagne de Reims – Extra Brut · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="philippe-gilbert">
+      <div class="producer-heading">Philippe Gilbert</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Blanc de Noirs – Cuvée Les Amoureuses S.A.</div><div class="price">€ 140,00</div></div>
+          <div class="meta">Vallée de la Marne · S.A.</div>
+          <div class="desc">Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Cuvée 1er Cru D. Blanche S.A.</div><div class="price">€ 140,00</div></div>
+          <div class="meta">Vallée de la Marne · S.A.</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Cuvée 1er Cru La Jolie Fillette S.A.</div><div class="price">€ 140,00</div></div>
+          <div class="meta">Vallée de la Marne · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Pinot Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="pierre-paillard">
+      <div class="producer-heading">Pierre Paillard</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Bouzy Les Mottelettes Grand Cru 2018</div><div class="price">€ 430,00</div></div>
+          <div class="meta">Montagne de Reims – Extra Brut · 2018</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Les Parcelles Bouzy Grand Cru XIX S.A.</div><div class="price">€ 180,00</div></div>
+          <div class="meta">Montagne de Reims – Extra Brut · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Ludes Premier Cru 2018</div><div class="price">€ 430,00</div></div>
+          <div class="meta">Montagne de Reims – Extra Brut · 2018</div>
+          <div class="desc">Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Verzenay Grand Cru 2018</div><div class="price">€ 430,00</div></div>
+          <div class="meta">Montagne de Reims – Extra Brut · 2018</div>
+          <div class="desc">Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="pol-roger">
+      <div class="producer-heading">Pol Roger</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Blanc de Blancs 2016</div><div class="price">€ 240,00</div></div>
+          <div class="meta">Côte des Blancs · 2016</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Sir Winston Churchill 2018</div><div class="price">€ 650,00</div></div>
+          <div class="meta">Côte des Blancs · 2018</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="taittinger">
+      <div class="producer-heading">Taittinger</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Comtes de Champagne Grands Crus 2007</div><div class="price">€ 420,00</div></div>
+          <div class="meta">Montagne de Reims – Brut · 2007</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Comtes de Champagne Grands Crus 2008</div><div class="price">€ 420,00</div></div>
+          <div class="meta">Montagne de Reims – Brut · 2008</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Comtes de Champagne Grands Crus Rosé 2007</div><div class="price">€ 475,00</div></div>
+          <div class="meta">Montagne de Reims – Brut · 2007</div>
+          <div class="desc">Chardonnay, Pinot Noir · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="veuve-clicquot">
+      <div class="producer-heading">Veuve Clicquot</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Rosé S.A.</div><div class="price">€ 90,00</div></div>
+          <div class="meta">Montagne de Reims – Brut · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="virginie-t">
+      <div class="producer-heading">Virginie T.</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Brut Nature Vintage</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Montagne de Reims – Brut · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Noir, Meunier · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== CREMANT ===== -->
+  <section id="cremant" class="wine-section">
+
+    <div class="producer-group visible" data-group="domaine-hamelin">
+      <div class="producer-heading">Domaine Hamelin</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Crémant de Bourgogne S.A.</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Bourgogne AOC · S.A.</div>
+          <div class="desc">Chardonnay, Pinot Nero · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== BIANCHI ===== -->
+  <section id="bianchi" class="wine-section">
+
+    <div class="producer-group visible" data-group="agricola-fiorano">
+      <div class="producer-heading">Agricola Fiorano</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">'Donna Orgilla' Fiorano 2025</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Offida DOCG · 2025</div>
+          <div class="desc">Pecorino · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="anselmi">
+      <div class="producer-heading">Anselmi</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Capitel Croce 2022</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Veneto IGT · 2022</div>
+          <div class="desc">Garganega · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="antinori">
+      <div class="producer-heading">Antinori</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Cervaro della Sala 2023</div><div class="price">€ 75,00</div></div>
+          <div class="meta">Umbria IGT · 2023</div>
+          <div class="desc">Chardonnay, Grechetto · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="baracco-de-baracho">
+      <div class="producer-heading">Baracco de Baracho</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Galatea 2016</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Piemonte · 2016</div>
+          <div class="desc">Arneis · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="bernard-fouquet">
+      <div class="producer-heading">Bernard Fouquet</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Cuvée de Silex – Vouvray 2022</div><div class="price">€ 40,00</div></div>
+          <div class="meta">Loira · 2022</div>
+          <div class="desc">Chenin Blanc · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="bossanova">
+      <div class="producer-heading">Bossanova</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Amphora 2022</div><div class="price">€ 55,00</div></div>
+          <div class="meta">Abruzzo IGP · 2022</div>
+          <div class="desc">Trebbiano d'Abruzzo · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="campanelli">
+      <div class="producer-heading">Campanelli</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Castelli Jesi Classico Superiore 'Palombare'</div><div class="price">€ 40,00</div></div>
+          <div class="meta">Umbria DOC</div>
+          <div class="desc">Verdicchio · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="cantina-lunae-bosoni">
+      <div class="producer-heading">Cantina Lunae Bosoni</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Vermentino Colli di Luni DOC 'Etichetta Nera' 2025</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Liguria IGT · 2025</div>
+          <div class="desc">Vermentino · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="cavit">
+      <div class="producer-heading">Cavit</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Rulendis 2014</div><div class="price">€ 65,00</div></div>
+          <div class="meta">Trentino DOC · 2014</div>
+          <div class="desc">Pinot Grigio · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="chateau-bas">
+      <div class="producer-heading">Château Bas</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Blanc 2024</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Provenza · 2024</div>
+          <div class="desc">Bourboulenc, Rolle, Ugni Blanc, Clairette Blanche · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="chateau-la-nerthe">
+      <div class="producer-heading">Château La Nerthe</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Châteauneuf du Pape 2023</div><div class="price">€ 200,00</div></div>
+          <div class="meta">Rhône, Châteauneuf du Pape AOC · 2023</div>
+          <div class="desc">Roussanne · 750 ml · 14.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="clos-du-moulin">
+      <div class="producer-heading">Clos du Moulin aux Moines</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Aligoté 2020</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Bourgogne Aligoté AOC · 2020</div>
+          <div class="desc">Aligoté · 750 ml · 11.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="di-prisco">
+      <div class="producer-heading">Di Prisco</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Fiano di Avellino 2012</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Fiano di Avellino DOCG · 2012</div>
+          <div class="desc">Fiano · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Greco di Tufo 'Pietra Rosa' 2011</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Greco di Tufo DOCG · 2011</div>
+          <div class="desc">Greco · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="domaine-georges-vernay">
+      <div class="producer-heading">Domaine Georges Vernay</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Les Chailles de l'Enfer 2019</div><div class="price">€ 340,00</div></div>
+          <div class="meta">Rhône, Condrieu AOC · 2019</div>
+          <div class="desc">Viognier · 750 ml · 14.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="domaine-pattes-loup">
+      <div class="producer-heading">Domaine Pattes Loup Thomas Pico</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Chablis Vent d'Ange 2020</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Courgis e Preys · 2020</div>
+          <div class="desc">Chardonnay · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="domaine-seguinot-bordet">
+      <div class="producer-heading">Domaine Seguinot-Bordet</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Chablis Vieilles Vignes 2023</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Bourgogne AOC · 2023</div>
+          <div class="desc">Chardonnay · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="dr-loosen">
+      <div class="producer-heading">Dr. Loosen</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Blue State 2023</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Mosella · 2023</div>
+          <div class="desc">Riesling · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="emidio-pepe">
+      <div class="producer-heading">Emidio Pepe</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Trebbiano d'Abruzzo DOC 2021</div><div class="price">€ 80,00</div></div>
+          <div class="meta">Abruzzo · 2021</div>
+          <div class="desc">Trebbiano · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="famiglia-cotarella">
+      <div class="producer-heading">Famiglia Cotarella</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Soente 2018</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Lazio IGP · 2018</div>
+          <div class="desc">Viognier · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="franz-haas">
+      <div class="producer-heading">Franz Haas</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Moscato Giallo 2021</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Vigneti delle Dolomiti IGT · 2021</div>
+          <div class="desc">Moscato Giallo · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="gaja">
+      <div class="producer-heading">Gaja</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Gaya & Rey 2023</div><div class="price">€ 300,00</div></div>
+          <div class="meta">Langhe DOC · 2023</div>
+          <div class="desc">Chardonnay · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="giovanni-aiello-bianco">
+      <div class="producer-heading">Giovanni Aiello</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Chakra Verde</div><div class="price">€ 35,00</div></div>
+          <div class="meta">Valle d'Itria IGT</div>
+          <div class="desc">Verdeca · 750 ml · 12.5% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Chakra Essenza</div><div class="price">€ 50,00</div></div>
+          <div class="meta">Valle d'Itria IGT</div>
+          <div class="desc">Verdeca · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="guido-marsella">
+      <div class="producer-heading">Guido Marsella</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Fiano d'Avellino 2022</div><div class="price">€ 65,00</div></div>
+          <div class="meta">Campania · 2022</div>
+          <div class="desc">Fiano · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="kante">
+      <div class="producer-heading">Kante</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Malvasia Kante 2022</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Venezia Giulia IGT · 2022</div>
+          <div class="desc">Malvasia · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="la-sibilla-bianco">
+      <div class="producer-heading">La Sibilla</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Cruna de Lago 2021</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Campi Flegrei DOC · 2021</div>
+          <div class="desc">Falanghina · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="marisa-cuomo">
+      <div class="producer-heading">Marisa Cuomo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Fiorduva 2015</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Costa d'Amalfi DOC · 2015</div>
+          <div class="desc">Ginestra, Ripoli, Fenile · 750 ml · 14% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Furore Bianco 2016</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Costa d'Amalfi DOC · 2016</div>
+          <div class="desc">Falanghina, Biancolella · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="masciarelli">
+      <div class="producer-heading">Masciarelli</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Marina Cvetic Trebbiano Riserva 2013</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Trebbiano d'Abruzzo · 2013</div>
+          <div class="desc">Trebbiano d'Abruzzo · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="microbio-bianco">
+      <div class="producer-heading">Microbio</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Microbio 2021</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Castilla y León · 2021</div>
+          <div class="desc">Verdejo · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="morasinsi-bianco">
+      <div class="producer-heading">Morasinsi</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Tratturello 2022</div><div class="price">€ 50,00</div></div>
+          <div class="meta">Alta Murgia · 2022</div>
+          <div class="desc">Moscato Bianco · 750 ml · 11% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="poggio-al-tesoro">
+      <div class="producer-heading">Poggio al Tesoro</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Solosole 2015</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Bolgheri DOC · 2015</div>
+          <div class="desc">Vermentino · 750 ml · 14.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="quintodecimo-bianco">
+      <div class="producer-heading">Quintodecimo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Via del Campo 2015</div><div class="price">€ 90,00</div></div>
+          <div class="meta">Irpinia DOC · 2015</div>
+          <div class="desc">Falanghina · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="strasserhof">
+      <div class="producer-heading">Strasserhof</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Kerner 2024</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Alto Adige DOC · 2024</div>
+          <div class="desc">Kerner · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="tenute-dettori">
+      <div class="producer-heading">Tenute Dettori</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Badde Nisolosu – Dettori Bianco 2021</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Romangia · 2021</div>
+          <div class="desc">Vermentino · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="tenuta-di-fessina">
+      <div class="producer-heading">Tenuta di Fessina</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Erse 2024</div><div class="price">€ 40,00</div></div>
+          <div class="meta">Etna Bianco Superiore DOC · 2024</div>
+          <div class="desc">Carricante, Minnella, Catarratto · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="tenuta-san-leonardo">
+      <div class="producer-heading">Tenuta San Leonardo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Riesling 2018</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Trentino DOC · 2018</div>
+          <div class="desc">Riesling · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="ventritrefilari">
+      <div class="producer-heading">Ventritrefilari</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Numero Primo Fiano di Avellino 2021</div><div class="price">€ 40,00</div></div>
+          <div class="meta">Fiano di Avellino DOCG · 2021</div>
+          <div class="desc">Fiano · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="villa-bucci">
+      <div class="producer-heading">Villa Bucci</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Bucci 2024</div><div class="price">€ 55,00</div></div>
+          <div class="meta">Castelli di Jesi Classico Superiore DOC · 2024</div>
+          <div class="desc">Verdicchio · 750 ml</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="villa-schinosa-bianco">
+      <div class="producer-heading">Villa Schinosa</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">San Valentino 2024</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Puglia IGP · 2024</div>
+          <div class="desc">Chardonnay, Fiano · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="zidarich">
+      <div class="producer-heading">Zidarich</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Carso Bianco DOC Non Filtrato</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Duino Aurisina</div>
+          <div class="desc">Vitovska · 750 ml · 12% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Collection 'V' 2016</div><div class="price">€ 200,00</div></div>
+          <div class="meta">Friuli-Venezia Giulia · 2016</div>
+          <div class="desc">Vitovska · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== ROSATI ===== -->
+  <section id="rosati" class="wine-section">
+
+    <div class="producer-group visible" data-group="cristiano-guttarolo">
+      <div class="producer-heading">Cristiano Guttarolo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Violet</div><div class="price">€ 40,00</div></div>
+          <div class="meta">Puglia IGP</div>
+          <div class="desc">Primitivo · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="giovanni-aiello-rosato">
+      <div class="producer-heading">Giovanni Aiello</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Chakra Rosato 2024</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Gioia del Colle IGP · 2024</div>
+          <div class="desc">Primitivo · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="leone-de-castris">
+      <div class="producer-heading">Leone de Castris</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Five Roses 2025</div><div class="price">€ 25,00</div></div>
+          <div class="meta">Salento IGT · 2025</div>
+          <div class="desc">Malvasia Nera, Negroamaro · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="morasinsi-rosato">
+      <div class="producer-heading">Morasinsi</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Piana dei Sassi 2023</div><div class="price">€ 40,00</div></div>
+          <div class="meta">Puglia IGP · 2023</div>
+          <div class="desc">Aglianico · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="pierfabio-mastronardi-rosato">
+      <div class="producer-heading">Pierfabio Mastronardi Vignaiolo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Mammamè Rosato 2023</div><div class="price">€ 35,00</div></div>
+          <div class="meta">Puglia IGP · 2023</div>
+          <div class="desc">Primitivo · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="simone-santoro-rosato">
+      <div class="producer-heading">Simone Santoro</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Truddu</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Valle d'Itria</div>
+          <div class="desc">Susumaniello · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== ORANGE WINE ===== -->
+  <section id="orange" class="wine-section">
+
+    <div class="producer-group visible" data-group="ca-rugate">
+      <div class="producer-heading">Cà Rugate</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Bucciato – Soave Superiore Classico 2022</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Soave DOC Classico · 2022</div>
+          <div class="desc">Garganega · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="microbio-orange">
+      <div class="producer-heading">Microbio</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Brutal!!! 2022</div><div class="price">€ 50,00</div></div>
+          <div class="meta">Castilla y León · 2022</div>
+          <div class="desc">Verdejo · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="pierfabio-mastronardi-orange">
+      <div class="producer-heading">Pierfabio Mastronardi Vignaiolo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Sullerocce 2021</div><div class="price">€ 55,00</div></div>
+          <div class="meta">Valle d'Itria · 2021</div>
+          <div class="desc">Verdeca · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="simone-santoro-orange">
+      <div class="producer-heading">Simone Santoro</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Noscia Orange 2024</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Puglia · 2024</div>
+          <div class="desc">Francavilla · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== ROSSI ===== -->
+  <section id="rossi" class="wine-section">
+
+    <div class="producer-group visible" data-group="agricola-querciabella">
+      <div class="producer-heading">Agricola Querciabella</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Querciabella Riserva 2020</div><div class="price">€ 80,00</div></div>
+          <div class="meta">Chianti Classico DOCG · 2020</div>
+          <div class="desc">Sangiovese · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="agricole-vallone">
+      <div class="producer-heading">Agricole Vallone</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Graticciaia 2001</div><div class="price">€ 250,00</div></div>
+          <div class="meta">Salento Rosso IGT · 2001</div>
+          <div class="desc">Negroamaro · 750 ml · 14% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Graticciaia 2013</div><div class="price">€ 135,00</div></div>
+          <div class="meta">Salento Rosso IGT · 2013</div>
+          <div class="desc">Negroamaro · 750 ml · 14.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="antinori-rosso">
+      <div class="producer-heading">Antinori</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Guado al Tasso 2005</div><div class="price">€ 300,00</div></div>
+          <div class="meta">Bolgheri DOC · 2005</div>
+          <div class="desc">Cabernet Sauvignon, Merlot, Cabernet Franc, Petit Verdot · 750 ml · 14.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="brigaldara">
+      <div class="producer-heading">Brigaldara</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Case Vecie 2018</div><div class="price">€ 85,00</div></div>
+          <div class="meta">Amarone della Valpolicella DOCG · 2018</div>
+          <div class="desc">Corvinone, Corvina, Rondinella · 750 ml · 16% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="casanova-di-neri">
+      <div class="producer-heading">Casanova di Neri</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Brunello di Montalcino 2020</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Brunello di Montalcino DOCG · 2020</div>
+          <div class="desc">Sangiovese Grosso · 750 ml · 15% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="ceretto">
+      <div class="producer-heading">Ceretto</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Barbaresco 2020</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Barbaresco DOCG · 2020</div>
+          <div class="desc">Nebbiolo · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="chateau-la-mission">
+      <div class="producer-heading">Château La Mission</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Lalande-de-Pomerol 2004</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Appellation Lalande de Pomerol Contrôlée · 2004</div>
+          <div class="desc">Cabernet Sauvignon, Merlot · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="chateau-malescot">
+      <div class="producer-heading">Château Malescot Saint-Exupéry</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">3ème Grand Cru Classé 1999</div><div class="price">€ 150,00</div></div>
+          <div class="meta">3ème Grand Cru Classé · 1999</div>
+          <div class="desc">Cabernet Franc, Cabernet Sauvignon, Petit Verdot · 750 ml · 14.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="chateau-duhart-milon">
+      <div class="producer-heading">Château Duhart-Milon</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Moulin de Duhart 2020</div><div class="price">€ 90,00</div></div>
+          <div class="meta">Pauillac AOC · 2020</div>
+          <div class="desc">Cabernet Sauvignon, Merlot · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="gianfranco-fino">
+      <div class="producer-heading">Gianfranco Fino</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Jo 2023</div><div class="price">€ 85,00</div></div>
+          <div class="meta">Salento IGT · 2023</div>
+          <div class="desc">Negroamaro · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="grattammacco">
+      <div class="producer-heading">Grattammacco</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Bolgheri Rosso 2024</div><div class="price">€ 50,00</div></div>
+          <div class="meta">Bolgheri DOC · 2024</div>
+          <div class="desc">Cabernet Sauvignon, Merlot, Cabernet Franc, Sangiovese, Petit Verdot · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="la-stoppa">
+      <div class="producer-heading">La Stoppa</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Macchiona 2016</div><div class="price">€ 70,00</div></div>
+          <div class="meta">Emilia IGT · 2016</div>
+          <div class="desc">Barbera, Bonarda · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="lino-maga">
+      <div class="producer-heading">Lino Maga</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Barbacarlo 2022</div><div class="price">€ 150,00</div></div>
+          <div class="meta">Broni Oltrepò Pavese · 2022</div>
+          <div class="desc">Croatina, Uva Rara, Vespolina · 750 ml · 16.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="luigi-tecce">
+      <div class="producer-heading">Luigi Tecce</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Poliphemo Taurasi 2011</div><div class="price">€ 150,00</div></div>
+          <div class="meta">Taurasi DOCG · 2011</div>
+          <div class="desc">Aglianico · 750 ml · 15% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="masso-antico">
+      <div class="producer-heading">Masso Antico</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Primitivo Ice</div><div class="price">€ 40,00</div></div>
+          <div class="meta">Gioia del Colle DOC</div>
+          <div class="desc">Primitivo · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="morasinsi-rosso">
+      <div class="producer-heading">Morasinsi</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Il Franco, Il Fine, Il Selvaggio 2019</div><div class="price">€ 45,00</div></div>
+          <div class="meta">Puglia IGP · 2019</div>
+          <div class="desc">Nero di Troia · 750 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="morella">
+      <div class="producer-heading">Morella</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Old Vine 2014</div><div class="price">€ 100,00</div></div>
+          <div class="meta">Salento IGT · 2014</div>
+          <div class="desc">Primitivo · 750 ml · 15% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="oasi-degli-angeli">
+      <div class="producer-heading">Oasi degli Angeli</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Kurni 2019</div><div class="price">€ 180,00</div></div>
+          <div class="meta">Marche IGT · 2019</div>
+          <div class="desc">Montepulciano · 750 ml · 14.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="occhipinti">
+      <div class="producer-heading">Occhipinti</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Il Frappato 2023</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Vittoria · 2023</div>
+          <div class="desc">Frappato di Vittoria · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="poderi-colla">
+      <div class="producer-heading">Poderi Colla</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Nebbiolo d'Alba Cascine Drago 2023</div><div class="price">€ 50,00</div></div>
+          <div class="meta">Nebbiolo d'Alba DOC · 2023</div>
+          <div class="desc">Nebbiolo · 750 ml · 14% vol.</div>
+        </div>
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Barolo DOCG Bussia Dardi Le Rose 2020</div><div class="price">€ 85,00</div></div>
+          <div class="meta">Barolo DOCG · 2020</div>
+          <div class="desc">Nebbiolo · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="quintodecimo-rosso">
+      <div class="producer-heading">Quintodecimo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Vigna Quintodecimo Riserva 2005</div><div class="price">€ 400,00</div></div>
+          <div class="meta">Taurasi DOCG · 2005</div>
+          <div class="desc">Aglianico · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="schola-sarmenti">
+      <div class="producer-heading">Schola Sarmenti</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Antieri 2024</div><div class="price">€ 50,00</div></div>
+          <div class="meta">Salento IGT · 2024</div>
+          <div class="desc">Susumaniello · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="travaglini">
+      <div class="producer-heading">Travaglini</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Tre Vigne 2017</div><div class="price">€ 90,00</div></div>
+          <div class="meta">Gattinara DOCG · 2017</div>
+          <div class="desc">Nebbiolo · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="villa-diamante">
+      <div class="producer-heading">Villa Diamante</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Taurasi Pater Nobilis Riserva</div><div class="price">€ 55,00</div></div>
+          <div class="meta">Taurasi DOCG</div>
+          <div class="desc">Aglianico · 750 ml · 14% vol.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== DOLCI ===== -->
+  <section id="dolci" class="wine-section">
+
+    <div class="producer-group visible" data-group="agricola-polvanera">
+      <div class="producer-heading">Agricola Polvanera</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Aleatico Passito 2024</div><div class="price">€ 25,00</div></div>
+          <div class="meta">Valle d'Itria IGT · 2024</div>
+          <div class="desc">Aleatico · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="anselmi-dolce">
+      <div class="producer-heading">Anselmi</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">I Capitelli 2023</div><div class="price">€ 65,00</div></div>
+          <div class="meta">Veneto IGT · 2023</div>
+          <div class="desc">Garganega · 750 ml · 12.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="chateau-climens">
+      <div class="producer-heading">Château Climens</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Cypres de Climens 2010</div><div class="price">€ 80,00</div></div>
+          <div class="meta">Barsac AOC · 2010</div>
+          <div class="desc">Semillon · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="chateau-d-yquem">
+      <div class="producer-heading">Château d'Yquem</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Château d'Yquem 2019</div><div class="price">€ 300,00</div></div>
+          <div class="meta">Sauternes AOC · 2019</div>
+          <div class="desc">Sauvignon Blanc, Semillon · 375 ml · 14.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="chateau-guiraud">
+      <div class="producer-heading">Château Guiraud</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Sauternes 1er Cru Classé 2019</div><div class="price">€ 150,00</div></div>
+          <div class="meta">Sauternes AOC · 2019</div>
+          <div class="desc">Sauvignon Blanc, Semillon · 750 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="fattoria-monticino-rosso">
+      <div class="producer-heading">Fattoria Monticino Rosso</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Albana di Romagna Passito 2021</div><div class="price">€ 40,00</div></div>
+          <div class="meta">Romagna Albana Passito · 2021</div>
+          <div class="desc">Albana · 750 ml · 13% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="gianni-doglia">
+      <div class="producer-heading">Gianni Doglia</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Moscato d'Asti 2025</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Moscato d'Asti DOCG · 2025</div>
+          <div class="desc">Moscato Bianco · 750 ml · 5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="giovanni-dri">
+      <div class="producer-heading">Giovanni Dri</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Il Roncat Uve Decembrine 2019</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Ramandolo DOCG · 2019</div>
+          <div class="desc">Verduzzo · 375 ml · 12% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="moscato-di-trani-di-filippo">
+      <div class="producer-heading">Moscato di Trani di Franco di Filippo</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Estasi Passito Liberty 2018</div><div class="price">€ 50,00</div></div>
+          <div class="meta">Moscato di Trani DOC · 2018</div>
+          <div class="desc">Moscato · 500 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="muri-gries">
+      <div class="producer-heading">Muri-Gries</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Abtei Muri Vendemmia Tardiva 2023</div><div class="price">€ 60,00</div></div>
+          <div class="meta">Alto Adige DOC · 2023</div>
+          <div class="desc">Moscato Rosa · 375 ml · 13.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="nicosia">
+      <div class="producer-heading">Nicosia</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Zibibbo Liquoroso S.A.</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Terre Siciliane IGT · S.A.</div>
+          <div class="desc">Zibibbo · 500 ml · 16% vol.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="producer-group visible" data-group="villa-schinosa-dolce">
+      <div class="producer-heading">Villa Schinosa</div>
+      <div class="grid">
+        <div class="card">
+          <div class="name-price"><div class="wine-name">Moscato di Trani 2024</div><div class="price">€ 30,00</div></div>
+          <div class="meta">Moscato di Trani DOC · 2024</div>
+          <div class="desc">Moscato · 500 ml · 14.5% vol.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  THE RESTAURANT · CARTA DEI VINI
+</footer>
+
+<script>
+const mainTabs = document.querySelectorAll('.tab-btn');
+const sections = document.querySelectorAll('.wine-section');
+const allSubtabsBars = document.querySelectorAll('.subtabs-bar');
+
+// Main tab switching
+mainTabs.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.section;
+
+    mainTabs.forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    sections.forEach(s => s.classList.remove('visible'));
+    document.getElementById(target).classList.add('visible');
+
+    allSubtabsBars.forEach(bar => bar.style.display = 'none');
+    const bar = document.getElementById('subtabs-' + target);
+    if(bar) bar.style.display = 'flex';
+
+    // Reset subtabs to "Tutti"
+    const subtabBtns = bar ? bar.querySelectorAll('.subtab-btn') : [];
+    subtabBtns.forEach(s => s.classList.remove('active'));
+    if(subtabBtns[0]) subtabBtns[0].classList.add('active');
+    showAllGroups(target);
+  });
+});
+
+// Subtab filtering
+document.querySelectorAll('.subtab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const section = btn.dataset.section;
+    const group = btn.dataset.group;
+
+    const bar = document.getElementById('subtabs-' + section);
+    bar.querySelectorAll('.subtab-btn').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+
+    const sectionEl = document.getElementById(section);
+    const groups = sectionEl.querySelectorAll('.producer-group');
+
+    if(group === 'all'){
+      groups.forEach(g => g.style.display = 'block');
+    } else {
+      groups.forEach(g => {
+        g.style.display = g.dataset.group === group ? 'block' : 'none';
+      });
+    }
+  });
+});
+
+function showAllGroups(sectionId){
+  document.querySelectorAll('#' + sectionId + ' .producer-group')
+    .forEach(g => g.style.display = 'block');
+}
+</script>
+
+</body>
+</html>
